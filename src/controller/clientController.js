@@ -1,0 +1,62 @@
+const clientModel = require('../model/clientModels');
+
+//Controlador para listar todos os clientes
+const getAllClients = (req, res) => {
+    const clients = clientModel.findAll();
+    res.status(200).json(clients);
+}
+
+//Método do controlador para obter um cliente por id
+const getClientById = (req, res) => {
+    //Pegando o id que foi enviado na requisição
+    const id = parseInt(req.params.id);
+
+    //Chamando o método findById do clientModel
+    const client = clientModel.findById(id);
+
+    if(client){
+        //Responder com status code de 200 (Sucesso!)
+        //e devolver os dados do usuário em formato json
+        res.status(200).json(client);
+    }else{
+        res.status(404).json({mensagem: 'Cliente não encontrado no banco de dados!'});
+    }
+}
+
+//Método do controlador para obter um cliente por nome
+const getClientByName = (req, res) => {
+    //Pegando o nome que foi enviado na requisição
+    const name = req.params.name;
+
+    //Chamando o método findByName do clientModel
+    const client = clientModel.findByName(name)
+
+    if(client){
+        //Responder com status code de 200 (Sucesso!)
+        //e devolver os dados do usuário em formato json
+        res.status(200).json(client);
+    }else{
+        res.status(404).json({mensagem: 'Cliente não encontrado no banco de dados!'});
+    }
+}
+
+//Método controlador para criar um novo usuário
+const createClient = (req, res) => {
+    //Pegando os dados que foram enviados pelo Body (Corpo) da requisição
+    const {name, telefone, endereco, dataCadastro, ativo} = req.body;
+
+    //Validar se foram enviados
+    if(!name || !telefone || !endereco || !dataCadastro || !ativo){
+        return res.status(400).json({mensagem: 'Todos os campos são obrigatórios!'});
+    } else {
+        const newClient = clientModel.create({name, telefone, endereco, dataCadastro, ativo});
+        res.status(201).json(newClient);
+    }
+}
+
+module.exports = {
+    getAllClients,
+    getClientById,
+    getClientByName,
+    createClient
+}
