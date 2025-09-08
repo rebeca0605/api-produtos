@@ -1,20 +1,4 @@
-//Simulação de um Banco de Dados em memória
-let clients = [
-    {id:1, name: 'Milla', telefone: '(11)94002-8922',
-    endereco: 'Rua Nestor de Camargo, 61, Jd. Masé, Jandira, SP, 06604-190',
-    dataCadastro: '2023/08/10', ativo: true
-    },
-
-    {id:2, name: 'Luana', telefone: '(11)94151-6907',
-    endereco: 'Serra do Tucumaque, 70, Jd. Rosemeire, Itapevi, SP, 06637-720',
-    dataCadastro: '2025/02/03', ativo: true
-    },
-
-    {id:3, name: 'Isabelly', telefone: '(11)95659-2389',
-    endereco: 'Av. Brasil, 13, Jd. Alvorada, Jandira, SP, 06608-1367',
-    dataCadastro: '2021/11/24', ativo: false
-    }
-];
+const clients = require("./clients.json");
 
 //Função para buscar todos os clientes
 const findAll = () => {
@@ -34,14 +18,38 @@ const findByName = (name) => {
 //Adiciona um novo cliente
 const create = (newClient) => {
     const newId = clients.length > 0 ? clients[clients.length - 1].id + 1 : 1;
-    const clientWithId = {id: newId, ...newClient}
+    const clientWithId = { id: newId, ...newClient }
     clients.push(clientWithId);
     return clientWithId;
+}
+
+const update = (id, updatedData) => {
+    const index = clients.findIndex(client => client.id === id);
+
+    if (index === -1) {
+        return null;
+    }
+
+    clients[index] = { ...clients[index], ...updatedData };
+    return clients[index];
+}
+
+const remove = (id) => {
+    const index = clients.findIndex(client => client.id === id);
+
+    if (index === -1) {
+        return null;
+    }
+
+    const removeClient = clients.splice(index, 1);
+    return removeClient[0];
 }
 
 module.exports = {
     findAll,
     findById,
     findByName,
-    create
+    create,
+    update,
+    remove
 }

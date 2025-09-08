@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "name": "Smartphone Galaxy S24",
+        "descricao": "Smartphone com tela AMOLED de 6.8'', 256GB de armazenamento e câmera tripla de 50MP.",
+        "preco": 4999.90,
+        "categoria": "Celular",
+        "estoque": 25,
+        "ativo": true
+    },
+    {
+        "id": 2,
+        "name": "Notebook Dell XPS 13",
+        "descricao": "Notebook ultrafino com Intel Core i7, 16GB RAM, SSD de 512GB e tela Full HD.",
+        "preco": 7899.00,
+        "categoria": "Informática",
+        "estoque": 10,
+        "ativo": true
+    },
+    {
+        "id": 3,
+        "name": "Fone Bluetooth Sony WH-1000XM5",
+        "descricao": "Fone de ouvido com cancelamento de ruído, até 30h de bateria e áudio de alta qualidade.",
+        "preco": 1899.99,
+        "categoria": "Áudio",
+        "estoque": 40,
+        "ativo": true
+    }
+]

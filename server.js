@@ -4,6 +4,7 @@ const express = require('express');
 
 //Importar as rotas de usuário
 const clientRoutes = require('./src/routes/clientRoutes');
+const productRoutes = require('./src/routes/productRoutes');
 
 //Criar uma aplicação express
 const app = express();
@@ -16,11 +17,12 @@ const porta = 8000;
 
 //Definir a rota de teste da API
 app.get('/', (req, res) => {
-    res.send("API de clientes está funcionando");
+    res.send("Teste: API-Produtos está funcionando");
 })
 
 //Usando as rotas de usuário
 app.use('/api/clients', clientRoutes);
+app.use('/api/products', productRoutes);
 
 //Inicia o servidor
 app.listen(porta, () =>{

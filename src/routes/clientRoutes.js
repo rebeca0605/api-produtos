@@ -17,4 +17,10 @@ router.get('/name/:name', clientController.getClientByName);
 //4º Rota para criar um novo usuário
 router.post('/', clientController.createClient);
 
+// 5º Rota para atualizar dados do cliente pelo ID
+router.put('/:id', clientController.updatedClient);
+
+// 6º Rota para deletar clientes pelo ID
+router.delete('/:id', clientController.removedClient);
+
 module.exports = router;
